@@ -19,8 +19,12 @@ function ProductDetailPage() {
   }, [id]);
 
   function goBack() {
+  if (window.history.state && window.history.state.idx > 0) {
     navigate(-1);
+  } else {
+    navigate("/");
   }
+}
 
   if (loading) return <p>Loading...</p>;
 
@@ -46,7 +50,10 @@ function ProductDetailPage() {
             ${product.price} ⭐ {product.rating}
           </p>
           <p><strong>Brand:</strong> {product.brand || "N/A"}</p>
-          <p><strong>Category:</strong> {product.category}</p>
+          <p>
+            <strong>Category:</strong>{" "}
+            {product.category.replace(/-/g, " ")}
+          </p>
 
           <h3>Description</h3>
           <p>{product.description}</p>

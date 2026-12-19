@@ -73,6 +73,7 @@ function ProductListPage() {
 
   function handlePageChange(newPage) {
     updateParams({ page: String(newPage) });
+    window.scrollTo(0, 0);
   }
 
   if (loading) return <p>Loading...</p>;

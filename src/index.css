@@ -134,3 +134,14 @@ body {
   border-top: 1px solid #eee;
   padding: 8px 0;
 }
+
+.filters {
+  max-height: 90vh;
+  overflow-y: auto;
+  position: sticky;
+  top: 16px;
+}
+
+.detail-info p:nth-of-type(3) {
+  text-transform: capitalize;
+}
