@@ -7,10 +7,12 @@ function Filters({
   brands,
   selectedBrands,
   onBrandChange,
+  minPrice,
+  maxPrice,
   onPriceApply,
 }) {
-  const [minInput, setMinInput] = useState("");
-  const [maxInput, setMaxInput] = useState("");
+  const [minInput, setMinInput] = useState(minPrice);
+  const [maxInput, setMaxInput] = useState(maxPrice);
 
   return (
     <div className="filters">

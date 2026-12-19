@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { fetchAllProducts, fetchCategories } from "../api/products";
 import ProductCard from "../components/ProductCard";
 import Pagination from "../components/Pagination";
@@ -11,11 +12,14 @@ function ProductListPage() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [page, setPage] = useState(1);
-  const [selectedCategories, setSelectedCategories] = useState([]);
-  const [selectedBrands, setSelectedBrands] = useState([]);
-  const [minPrice, setMinPrice] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // read filters from the URL
+  const selectedCategories = searchParams.getAll("category");
+  const selectedBrands = searchParams.getAll("brand");
+  const minPrice = searchParams.get("min") || "";
+  const maxPrice = searchParams.get("max") || "";
+  const page = Number(searchParams.get("page")) || 1;
 
   useEffect(() => {
     Promise.all([fetchAllProducts(), fetchCategories()])
@@ -27,6 +31,21 @@ function ProductListPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  // build a new URL from the current one, with some changes
+  function updateParams(changes) {
+    const params = new URLSearchParams(searchParams);
+    Object.keys(changes).forEach((key) => {
+      params.delete(key);
+      const value = changes[key];
+      if (Array.isArray(value)) {
+        value.forEach((v) => params.append(key, v));
+      } else if (value) {
+        params.set(key, value);
+      }
+    });
+    setSearchParams(params);
+  }
+
   function toggleItem(list, item) {
     if (list.includes(item)) {
       return list.filter((i) => i !== item);
@@ -35,19 +54,25 @@ function ProductListPage() {
   }
 
   function handleCategoryChange(slug) {
-    setSelectedCategories(toggleItem(selectedCategories, slug));
-    setPage(1);
+    updateParams({
+      category: toggleItem(selectedCategories, slug),
+      page: "",
+    });
   }
 
   function handleBrandChange(brand) {
-    setSelectedBrands(toggleItem(selectedBrands, brand));
-    setPage(1);
+    updateParams({
+      brand: toggleItem(selectedBrands, brand),
+      page: "",
+    });
   }
 
   function handlePriceApply(min, max) {
-    setMinPrice(min);
-    setMaxPrice(max);
-    setPage(1);
+    updateParams({ min: min, max: max, page: "" });
+  }
+
+  function handlePageChange(newPage) {
+    updateParams({ page: String(newPage) });
   }
 
   if (loading) return <p>Loading...</p>;
@@ -94,6 +119,8 @@ function ProductListPage() {
         brands={brands}
         selectedBrands={selectedBrands}
         onBrandChange={handleBrandChange}
+        minPrice={minPrice}
+        maxPrice={maxPrice}
         onPriceApply={handlePriceApply}
       />
 
@@ -111,7 +138,7 @@ function ProductListPage() {
         <Pagination
           page={page}
           totalPages={totalPages}
-          onPageChange={setPage}
+          onPageChange={handlePageChange}
         />
       </div>
     </div>
