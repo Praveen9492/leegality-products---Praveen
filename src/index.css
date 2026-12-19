@@ -98,3 +98,39 @@ body {
   border-radius: 6px;
   cursor: pointer;
 }
+
+.back-btn {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.detail {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.detail img {
+  width: 360px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.detail-info {
+  flex: 1;
+  min-width: 280px;
+}
+
+.detail-price {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.review {
+  border-top: 1px solid #eee;
+  padding: 8px 0;
+}
