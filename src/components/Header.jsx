@@ -7,7 +7,6 @@ function Header() {
   const urlQuery = searchParams.get("q") || "";
   const [text, setText] = useState(urlQuery);
 
-  // keep the input in sync with the URL (for example after pressing Back)
   useEffect(() => {
     setText(urlQuery);
   }, [urlQuery]);
@@ -26,8 +25,10 @@ function Header() {
 
   return (
     <header className="header">
-      <Link to="/" className="logo">Shop</Link>
+      <Link to="/" className="header-icon" title="Home">☰</Link>
+
       <form onSubmit={handleSubmit} className="search-form">
+        <span className="search-icon">🔍</span>
         <input
           type="text"
           placeholder="Search products..."
@@ -35,6 +36,11 @@ function Header() {
           onChange={(e) => setText(e.target.value)}
         />
       </form>
+
+      <div className="header-right">
+        <span className="header-icon">🛒</span>
+        <span className="header-icon">👤</span>
+      </div>
     </header>
   );
 }

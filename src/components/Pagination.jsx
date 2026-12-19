@@ -1,8 +1,13 @@
 function Pagination({ page, totalPages, onPageChange }) {
   if (totalPages <= 1) return null;
 
+  // show at most 5 page numbers around the current page
+  let first = Math.max(1, page - 2);
+  let last = Math.min(totalPages, first + 4);
+  first = Math.max(1, last - 4);
+
   const pages = [];
-  for (let i = 1; i <= totalPages; i++) {
+  for (let i = first; i <= last; i++) {
     pages.push(i);
   }
 
