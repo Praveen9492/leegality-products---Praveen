@@ -13,6 +13,9 @@ function ProductListPage() {
   const [error, setError] = useState("");
   const [page, setPage] = useState(1);
   const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedBrands, setSelectedBrands] = useState([]);
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
 
   useEffect(() => {
     Promise.all([fetchAllProducts(), fetchCategories()])
@@ -24,21 +27,58 @@ function ProductListPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  function handleCategoryChange(slug) {
-    if (selectedCategories.includes(slug)) {
-      setSelectedCategories(selectedCategories.filter((c) => c !== slug));
-    } else {
-      setSelectedCategories([...selectedCategories, slug]);
+  function toggleItem(list, item) {
+    if (list.includes(item)) {
+      return list.filter((i) => i !== item);
     }
+    return [...list, item];
+  }
+
+  function handleCategoryChange(slug) {
+    setSelectedCategories(toggleItem(selectedCategories, slug));
+    setPage(1);
+  }
+
+  function handleBrandChange(brand) {
+    setSelectedBrands(toggleItem(selectedBrands, brand));
+    setPage(1);
+  }
+
+  function handlePriceApply(min, max) {
+    setMinPrice(min);
+    setMaxPrice(max);
     setPage(1);
   }
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
+  // unique brands from all products (some products have no brand)
+  const brands = [];
+  products.forEach((product) => {
+    if (product.brand && !brands.includes(product.brand)) {
+      brands.push(product.brand);
+    }
+  });
+  brands.sort();
+
   const filteredProducts = products.filter((product) => {
-    if (selectedCategories.length === 0) return true;
-    return selectedCategories.includes(product.category);
+    if (
+      selectedCategories.length > 0 &&
+      !selectedCategories.includes(product.category)
+    ) {
+      return false;
+    }
+    if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand)) {
+      return false;
+    }
+    if (minPrice !== "" && product.price < Number(minPrice)) {
+      return false;
+    }
+    if (maxPrice !== "" && product.price > Number(maxPrice)) {
+      return false;
+    }
+    return true;
   });
 
   const totalPages = Math.ceil(filteredProducts.length / PAGE_SIZE);
@@ -51,6 +91,10 @@ function ProductListPage() {
         categories={categories}
         selectedCategories={selectedCategories}
         onCategoryChange={handleCategoryChange}
+        brands={brands}
+        selectedBrands={selectedBrands}
+        onBrandChange={handleBrandChange}
+        onPriceApply={handlePriceApply}
       />
 
       <div className="content">

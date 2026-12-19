@@ -1,4 +1,17 @@
-function Filters({ categories, selectedCategories, onCategoryChange }) {
+import { useState } from "react";
+
+function Filters({
+  categories,
+  selectedCategories,
+  onCategoryChange,
+  brands,
+  selectedBrands,
+  onBrandChange,
+  onPriceApply,
+}) {
+  const [minInput, setMinInput] = useState("");
+  const [maxInput, setMaxInput] = useState("");
+
   return (
     <div className="filters">
       <h3>Categories</h3>
@@ -10,6 +23,40 @@ function Filters({ categories, selectedCategories, onCategoryChange }) {
             onChange={() => onCategoryChange(category.slug)}
           />
           {category.name}
+        </label>
+      ))}
+
+      <h3>Price Range</h3>
+      <div className="price-inputs">
+        <input
+          type="number"
+          placeholder="Min"
+          value={minInput}
+          onChange={(e) => setMinInput(e.target.value)}
+        />
+        <input
+          type="number"
+          placeholder="Max"
+          value={maxInput}
+          onChange={(e) => setMaxInput(e.target.value)}
+        />
+      </div>
+      <button
+        className="apply-btn"
+        onClick={() => onPriceApply(minInput, maxInput)}
+      >
+        Apply
+      </button>
+
+      <h3>Brands</h3>
+      {brands.map((brand) => (
+        <label key={brand} className="filter-item">
+          <input
+            type="checkbox"
+            checked={selectedBrands.includes(brand)}
+            onChange={() => onBrandChange(brand)}
+          />
+          {brand}
         </label>
       ))}
     </div>
