@@ -7,19 +7,15 @@ import Stars from "../components/Stars";
 function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [product, setProduct] = useState(null);
+  const [result, setResult] = useState({ id: null, product: null, error: "" });
   const [imageIndex, setImageIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   useEffect(() => {
-    setLoading(true);
-    setError("");
-    setImageIndex(0);
     fetchProductById(id)
-      .then((data) => setProduct(data))
-      .catch(() => setError("Could not load this product."))
-      .finally(() => setLoading(false));
+      .then((data) => setResult({ id: id, product: data, error: "" }))
+      .catch(() =>
+        setResult({ id: id, product: null, error: "Could not load this product." })
+      );
   }, [id]);
 
   function goBack() {
@@ -29,6 +25,11 @@ function ProductDetailPage() {
       navigate("/");
     }
   }
+
+  // still loading if the data we hold is not for the current id
+  const loading = result.id !== id;
+  const product = result.product;
+  const error = result.error;
 
   if (loading) return <p>Loading...</p>;
 
@@ -46,13 +47,13 @@ function ProductDetailPage() {
       ? product.images
       : [product.thumbnail];
 
-    return (
+  return (
     <div className="detail-page">
       <button className="back-btn" onClick={goBack}>← Back</button>
 
       <div className="detail-card">
         <div className="detail-left">
-          <img src={images[imageIndex]} alt={product.title} />
+          <img src={images[imageIndex] || images[0]} alt={product.title} />
 
           <Pagination
             page={imageIndex + 1}
