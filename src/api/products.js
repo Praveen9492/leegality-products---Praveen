@@ -19,7 +19,3 @@ export function fetchCategories() {
 export function fetchProductById(id) {
   return getData("/products/" + id);
 }
-
-export function fetchProductCount() {
-  return getData("/products?limit=1&select=id").then((data) => data.total);
-}
