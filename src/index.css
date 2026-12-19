@@ -1,6 +1,5 @@
 body {
   margin: 0;
-  padding: 16px;
   font-family: system-ui, sans-serif;
 }
 
@@ -144,4 +143,64 @@ body {
 
 .detail-info p:nth-of-type(3) {
   text-transform: capitalize;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: #1e293b;
+}
+
+.logo {
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.search-form {
+  flex: 1;
+  max-width: 500px;
+}
+
+.search-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+}
+
+.page {
+  padding: 16px;
+}
+
+/* keep price and rating at the bottom of every card */
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card p {
+  margin-top: auto;
+}
+
+/* mobile layout */
+@media (max-width: 700px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .filters {
+    width: 100%;
+    box-sizing: border-box;
+    position: static;
+    max-height: 300px;
+  }
+
+  .detail img {
+    width: 100%;
+  }
 }

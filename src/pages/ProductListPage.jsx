@@ -20,6 +20,7 @@ function ProductListPage() {
   const minPrice = searchParams.get("min") || "";
   const maxPrice = searchParams.get("max") || "";
   const page = Number(searchParams.get("page")) || 1;
+  const query = searchParams.get("q") || "";
 
   useEffect(() => {
     Promise.all([fetchAllProducts(), fetchCategories()])
@@ -89,23 +90,29 @@ function ProductListPage() {
   brands.sort();
 
   const filteredProducts = products.filter((product) => {
-    if (
-      selectedCategories.length > 0 &&
-      !selectedCategories.includes(product.category)
-    ) {
-      return false;
-    }
-    if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand)) {
-      return false;
-    }
-    if (minPrice !== "" && product.price < Number(minPrice)) {
-      return false;
-    }
-    if (maxPrice !== "" && product.price > Number(maxPrice)) {
-      return false;
-    }
-    return true;
-  });
+  if (
+    selectedCategories.length > 0 &&
+    !selectedCategories.includes(product.category)
+  ) {
+    return false;
+  }
+  if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand)) {
+    return false;
+  }
+  if (minPrice !== "" && product.price < Number(minPrice)) {
+    return false;
+  }
+  if (maxPrice !== "" && product.price > Number(maxPrice)) {
+    return false;
+  }
+  if (
+    query !== "" &&
+    !product.title.toLowerCase().includes(query.toLowerCase())
+  ) {
+    return false;
+  }
+  return true;
+});
 
   const totalPages = Math.ceil(filteredProducts.length / PAGE_SIZE);
   const start = (page - 1) * PAGE_SIZE;
