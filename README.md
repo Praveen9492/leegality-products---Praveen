@@ -21,7 +21,7 @@ If you are developing a production application, we recommend using TypeScript wi
 
 A simple e-commerce product listing and detail app built for the Leegality Frontend Engineer assessment, using the public [DummyJSON](https://dummyjson.com/docs/products) API.
 
-**Demo:** [your-demo-link]
+**Demo:** [leegality-products-praveen.vercel.app]
 **Repo:** https://github.com/Praveen9492/leegality-products---Praveen
 
 ## Features
