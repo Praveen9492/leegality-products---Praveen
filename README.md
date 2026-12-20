@@ -1,19 +1,3 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 
 ------------------------------------------------------------------------
 
@@ -52,7 +36,7 @@ Production build: `npm run build`
 
 ## Tech stack
 
-React, React Router, Vite, plain CSS. No UI libraries.
+React, React Router, Vite, CSS. 
 
 ## Project structure
 
@@ -65,7 +49,7 @@ src/
 
 ## Assumptions
 
-- DummyJSON has about 194 products, so all are loaded once and filtered on the client.
+- DummyJSON has products, so all are loaded once and filtered on the client.
 - Some products have no brand. They are left out of the brand list and show "N/A" on the detail page.
 - Selecting several categories or several brands shows products matching any of them. Different filter types are combined with AND.
 - The price range is applied with the Apply button. Search runs on Enter.
@@ -82,10 +66,5 @@ src/
 ## Improvements with more time
 
 - Debounced live search
-- Server-side pagination with `limit` and `skip` for larger catalogs
-- Cache API responses (for example with React Query)
 - Skeleton loaders instead of "Loading..."
 - Sorting by price and rating
-- Automated tests
-- Better accessibility (keyboard focus, aria labels)
-- Collapsible filter sections on mobile
